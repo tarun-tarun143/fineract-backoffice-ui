@@ -23,6 +23,8 @@
  * Do not edit the class manually.
  */
 
+import { CommandProcessingSubResourceResult } from './commandProcessingSubResourceResult';
+import { InteropIdentifierData } from './interopIdentifierData';
 import { ExternalId } from './externalId';
 
 
@@ -35,6 +37,7 @@ export interface InteropIdentifiersResponseData {
     glimId?: number;
     groupId?: number;
     gsimId?: number;
+    identifiers: Array<InteropIdentifierData>;
     loanExternalId?: ExternalId;
     loanId?: number;
     officeId?: number;
@@ -46,6 +49,7 @@ export interface InteropIdentifiersResponseData {
     savingsId?: number;
     subResourceExternalId?: ExternalId;
     subResourceId?: number;
+    subResources?: Array<CommandProcessingSubResourceResult>;
     transactionId?: string;
 }
 

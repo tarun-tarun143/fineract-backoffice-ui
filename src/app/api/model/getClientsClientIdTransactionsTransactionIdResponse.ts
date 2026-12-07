@@ -32,12 +32,15 @@ import { GetClientTransactionsCurrency } from './getClientTransactionsCurrency';
  */
 export interface GetClientsClientIdTransactionsTransactionIdResponse { 
     amount?: number;
+    clientChargeId?: number;
     currency?: GetClientTransactionsCurrency;
     date?: string;
     id?: number;
     officeId?: number;
     officeName?: string;
     reversed?: boolean;
+    savingsAccountId?: number;
+    savingsTransactionId?: number;
     submittedOnDate?: string;
     type?: GetClientsClientIdTransactionsType;
 }

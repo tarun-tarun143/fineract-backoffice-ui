@@ -28,8 +28,12 @@
 export interface GetLoansLoanIdCollateralData { 
     clientCollateralId?: number;
     collateralId?: number;
+    id?: number;
+    name?: string;
+    pctToBase?: number;
     quantity?: number;
     total?: number;
     totalCollateral?: number;
+    unitPrice?: number;
 }
 

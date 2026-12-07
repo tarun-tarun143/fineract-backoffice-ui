@@ -35,8 +35,6 @@ import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 // @ts-ignore
 import { DeleteClientsClientIdResponse } from '../model/deleteClientsClientIdResponse';
 // @ts-ignore
-import { GetClientObligeeDetailsResponse } from '../model/getClientObligeeDetailsResponse';
-// @ts-ignore
 import { GetClientTransferProposalDateResponse } from '../model/getClientTransferProposalDateResponse';
 // @ts-ignore
 import { GetClientsClientIdAccountsResponse } from '../model/getClientsClientIdAccountsResponse';
@@ -46,6 +44,8 @@ import { GetClientsClientIdResponse } from '../model/getClientsClientIdResponse'
 import { GetClientsResponse } from '../model/getClientsResponse';
 // @ts-ignore
 import { GetClientsTemplateResponse } from '../model/getClientsTemplateResponse';
+// @ts-ignore
+import { GetObligeeData } from '../model/getObligeeData';
 // @ts-ignore
 import { PostClientsClientIdRequest } from '../model/postClientsClientIdRequest';
 // @ts-ignore
@@ -203,7 +203,7 @@ export class ClientService extends BaseService {
 
     /**
      * List Clients
-     * The list capability of clients can support pagination and sorting.  Example Requests:  clients  clients?fields&#x3D;displayName,officeName,timeline  clients?offset&#x3D;10&amp;limit&#x3D;50  clients?orderBy&#x3D;displayName&amp;sortOrder&#x3D;DESC
+     * The list capability of clients can support pagination and sorting.  Example Requests:  clients  clients?offset&#x3D;10&amp;limit&#x3D;50  clients?orderBy&#x3D;displayName&amp;sortOrder&#x3D;DESC
      * @endpoint get /v1/clients
      * @param officeId officeId
      * @param externalId externalId
@@ -405,7 +405,7 @@ export class ClientService extends BaseService {
 
     /**
      * Retrieve a Client
-     * Example Requests:  clients/1   clients/1?template&#x3D;true   clients/1?fields&#x3D;id,displayName,officeName
+     * Example Requests:  clients/1   clients/1?template&#x3D;true
      * @endpoint get /v1/clients/{clientId}
      * @param clientId clientId
      * @param staffInSelectedOfficeOnly staffInSelectedOfficeOnly
@@ -481,7 +481,7 @@ export class ClientService extends BaseService {
 
     /**
      * Retrieve client accounts overview
-     * An example of how a loan portfolio summary can be provided. This is requested in a specific use case of the community application. It is quite reasonable to add resources like this to simplify User Interface development.  Example Requests:   clients/1/accounts  clients/1/accounts?fields&#x3D;loanAccounts,savingsAccounts
+     * An example of how a loan portfolio summary can be provided. This is requested in a specific use case of the community application. It is quite reasonable to add resources like this to simplify User Interface development.  Example Requests:   clients/1/accounts
      * @endpoint get /v1/clients/{clientId}/accounts
      * @param clientId clientId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -551,9 +551,9 @@ export class ClientService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public getClientsClientIdObligeedetails(clientId: number, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<GetClientObligeeDetailsResponse>;
-    public getClientsClientIdObligeedetails(clientId: number, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<GetClientObligeeDetailsResponse>>;
-    public getClientsClientIdObligeedetails(clientId: number, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<GetClientObligeeDetailsResponse>>;
+    public getClientsClientIdObligeedetails(clientId: number, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<GetObligeeData>>;
+    public getClientsClientIdObligeedetails(clientId: number, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<GetObligeeData>>>;
+    public getClientsClientIdObligeedetails(clientId: number, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<GetObligeeData>>>;
     public getClientsClientIdObligeedetails(clientId: number, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (clientId === null || clientId === undefined) {
             throw new Error('Required parameter clientId was null or undefined when calling getClientsClientIdObligeedetails.');
@@ -592,7 +592,7 @@ export class ClientService extends BaseService {
 
         let localVarPath = `/v1/clients/${this.configuration.encodeParam({name: "clientId", value: clientId, in: "path", style: "simple", explode: false, dataType: "number", dataFormat: "int64"})}/obligeedetails`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<GetClientObligeeDetailsResponse>('get', `${basePath}${localVarPath}`,
+        return this.httpClient.request<Array<GetObligeeData>>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -771,7 +771,7 @@ export class ClientService extends BaseService {
 
     /**
      * Retrieve a Client by External Id
-     * Example Requests:  clients/123-456   clients/123-456?template&#x3D;true   clients/123-456?fields&#x3D;id,displayName,officeName
+     * Example Requests:  clients/123-456   clients/123-456?template&#x3D;true
      * @endpoint get /v1/clients/external-id/{externalId}
      * @param externalId externalId
      * @param staffInSelectedOfficeOnly staffInSelectedOfficeOnly
@@ -847,7 +847,7 @@ export class ClientService extends BaseService {
 
     /**
      * Retrieve client accounts overview
-     * An example of how a loan portfolio summary can be provided. This is requested in a specific use case of the community application. It is quite reasonable to add resources like this to simplify User Interface development.  Example Requests:   clients/123-456/accounts  clients/123-456/accounts?fields&#x3D;loanAccounts,savingsAccounts
+     * An example of how a loan portfolio summary can be provided. This is requested in a specific use case of the community application. It is quite reasonable to add resources like this to simplify User Interface development.  Example Requests:   clients/123-456/accounts
      * @endpoint get /v1/clients/external-id/{externalId}/accounts
      * @param externalId externalId
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
@@ -917,9 +917,9 @@ export class ClientService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<GetClientObligeeDetailsResponse>;
-    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<GetClientObligeeDetailsResponse>>;
-    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<GetClientObligeeDetailsResponse>>;
+    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Array<GetObligeeData>>;
+    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Array<GetObligeeData>>>;
+    public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Array<GetObligeeData>>>;
     public getClientsExternalIdExternalIdObligeedetails(externalId: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (externalId === null || externalId === undefined) {
             throw new Error('Required parameter externalId was null or undefined when calling getClientsExternalIdExternalIdObligeedetails.');
@@ -958,7 +958,7 @@ export class ClientService extends BaseService {
 
         let localVarPath = `/v1/clients/external-id/${this.configuration.encodeParam({name: "externalId", value: externalId, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: undefined})}/obligeedetails`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<GetClientObligeeDetailsResponse>('get', `${basePath}${localVarPath}`,
+        return this.httpClient.request<Array<GetObligeeData>>('get', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -1390,9 +1390,9 @@ export class ClientService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<string>;
-    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<string>>;
-    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<string>>;
+    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<number>;
+    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<number>>;
+    public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<number>>;
     public postClientsUploadtemplate(legalFormType?: string, dateFormat?: string, locale?: string, uploadedInputStream?: Blob, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: '*/*', context?: HttpContext, transferCache?: boolean}): Observable<any> {
 
         let localVarQueryParameters = new OpenApiHttpParams(this.encoder);
@@ -1467,7 +1467,7 @@ export class ClientService extends BaseService {
 
         let localVarPath = `/v1/clients/uploadtemplate`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<string>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<number>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: localVarConvertFormParamsToString ? localVarFormParams.toString() : localVarFormParams,
