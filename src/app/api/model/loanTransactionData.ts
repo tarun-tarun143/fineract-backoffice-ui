@@ -53,6 +53,7 @@ export interface LoanTransactionData {
     externalId?: ExternalId;
     externalLoanId?: ExternalId;
     feeChargesPortion?: number;
+    feeRefundCalculation?: boolean;
     fixedEmiAmount?: number;
     id?: number;
     interestPortion?: number;
@@ -103,7 +104,8 @@ export namespace LoanTransactionData {
         Months: 'MONTHS',
         Years: 'YEARS',
         WholeTerm: 'WHOLE_TERM',
-        Invalid: 'INVALID'
+        Invalid: 'INVALID',
+        SemiMonthly: 'SEMI_MONTHLY'
     } as const;
     export type PeriodFrequencyOptionsEnum = typeof PeriodFrequencyOptionsEnum[keyof typeof PeriodFrequencyOptionsEnum];
 }

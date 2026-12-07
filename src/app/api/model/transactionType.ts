@@ -56,14 +56,19 @@ export const TransactionType = {
     InterestPaymentWaiver: 'interestPaymentWaiver',
     AccrualActivity: 'accrualActivity',
     InterestRefund: 'interestRefund',
+    FeeRefund: 'feeRefund',
     AccrualAdjustment: 'accrualAdjustment',
     CapitalizedIncome: 'capitalizedIncome',
     CapitalizedIncomeAmortization: 'capitalizedIncomeAmortization',
     CapitalizedIncomeAdjustment: 'capitalizedIncomeAdjustment',
     ContractTermination: 'contractTermination',
+    LoanWithdrawal: 'loanWithdrawal',
     CapitalizedIncomeAmortizationAdjustment: 'capitalizedIncomeAmortizationAdjustment',
     BuyDownFeeAmortization: 'buyDownFeeAmortization',
-    BuyDownFeeAmortizationAdjustment: 'buyDownFeeAmortizationAdjustment'
+    BuyDownFeeAmortizationAdjustment: 'buyDownFeeAmortizationAdjustment',
+    DeferredCharge: 'deferredCharge',
+    DeferredChargeAmortization: 'deferredChargeAmortization',
+    DeferredChargeAmortizationAdjustment: 'deferredChargeAmortizationAdjustment'
 } as const;
 export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
 
